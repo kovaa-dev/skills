@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 No unreleased changes.
 
+## [1.1.1](https://github.com/kovaa-dev/skills/compare/v1.1.0...v1.1.1) (2026-12-23)
+
+
+### Documentation
+
+* check performance during design and preserve workload constraints ([#41](https://github.com/kovaa-dev/skills/issues/41)) ([48e1372](https://github.com/kovaa-dev/skills/commit/48e137240eac7ff485b8c641d76cc527f5339591))
+
 ## [1.1.0](https://github.com/kovaa-dev/skills/compare/v1.0.0...v1.1.0) (2026-11-19)
 
 
