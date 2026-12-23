@@ -58,12 +58,39 @@ and executed checks follow the risk, scope, and evidence rules in that method.
 
 ## Performance and resource use
 
-- Trace work growth under actual expected data volumes and request patterns: query count,
-  repeated computation, allocation/retention, contention, blocking, and unbounded queues
-  or input where relevant.
-- Identify the constrained resource and concrete uncertainty before measuring; use
-  accepted budgets where defined. Compare representative conditions with a meaningful baseline, accounting
-  for cache state, workload distribution, and variability that affect the conclusion.
-- Apply [measurement and artifact rules](research-artifacts.md) when measurements are
-  justified. Prefer existing instrumentation/benchmarks; separate measured results from
-  complexity-based hypotheses and bound conclusions to the workloads checked.
+Use the relevant examples during design and again on the finished change. Compare the
+existing and proposed work for the same action. Follow indirect costs across boundaries.
+For example, one keystroke can publish a new collection, trigger every row subscriber,
+serialize a document, and wake a writer even if the visible edit is tiny.
+
+- **Data and computation.** Look inside loops, getters, and callbacks for scans, sorts,
+  parsing, and copying. Rebuilding an index on every lookup still scans the collection.
+  Compute shared results once per relevant change. Invalidate all affected dependents,
+  including old and new groups when an item moves.
+- **UI.** Subscribe to the smallest relevant state. Keep unrelated rows stable and
+  avoid repeated layout reads between writes. For large views, check both rows and
+  columns. If limiting mounted content, preserve focus, selection, editing, keyboard
+  navigation, and accessibility.
+- **Storage and network.** Trace how round trips, rows scanned, and bytes transferred
+  or rewritten grow with input size. Check for a query per item, an entire blob fetched
+  for metadata, or a full snapshot on each small edit. Prefer bounded batches or existing
+  partial reads and writes where ordering, atomicity, recovery, and retries permit.
+- **Idle and burst behavior.** Prefer existing change signals and actual deadlines to
+  periodic rescans. Check for duplicate listeners, overlapping retries, and timers
+  surviving disposal. Bound concurrency and backlog. Coalesce only equivalent work,
+  preserve required acknowledgements, and cancel stale work only when safe.
+- **Memory and reuse.** Account for simultaneous inputs, decoded buffers, copies, and
+  outputs across concurrent operations. Check retained references after completion.
+  For caches and shared requests, define reuse boundaries, including identity and
+  permissions, freshness, invalidation, and eviction. Respect no-store constraints.
+
+Moving work to a worker or deferring it can improve responsiveness while leaving total
+CPU, memory, or service cost unchanged. Check which resource the design actually saves.
+When a regression has a stable observable cause, prefer a focused assertion such as
+one batch read for a page within the batch limit over a fragile timing threshold.
+
+Identify the constrained resource and uncertainty before measuring. Use accepted budgets
+where defined. Apply the [measurement and artifact rules](research-artifacts.md).
+Prefer existing instrumentation and compare representative workloads against a meaningful
+baseline, accounting for cache state, workload distribution, and variability. Distinguish
+complexity reasoning from measured results and limit claims to the workloads checked.

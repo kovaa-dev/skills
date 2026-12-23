@@ -109,6 +109,11 @@ Do not load the entire backlog, all references, or every linked document for one
 Use the affected area and its applicable constraints; follow dependencies/consumers only
 where they affect the result. Compact reading must still preserve cross-cutting contracts.
 
+When performance affects the task, carry forward relevant workload assumptions,
+accepted limits, and the rationale for prior optimizations from the owning sources.
+Link to those sources in existing work records where needed. Keep measured examples
+distinct from contractual limits.
+
 ## Ordinary work and actions
 
 Ordinary maintenance updates the material that answers the selected question. Capture
