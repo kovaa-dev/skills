@@ -3,7 +3,8 @@ name: dev-rules
 description: >-
   A unified standard for executing engineering tasks in projects: scope boundaries,
   worktree/branch safety, product-visible-first implementation, minimal complexity,
-  tests and E2E without unnecessary harnesses, UI/UX skill routing and visual checks,
+  performance by design, tests and E2E without unnecessary harnesses,
+  UI/UX skill routing and visual checks,
   code review, checks, subagents, Git, draft/ready PRs, and handoff. Use before changing
   code, configuration, CI, Git history, or delivery state, when reviewing completed
   changes or auditing a codebase, accessing
@@ -260,7 +261,8 @@ Use that policy's readiness, execution-brief, and missing-input route rather tha
 restating its lifecycle here. Ordinary reversible details remain executor decisions
 within the confirmed scope.
 
-Before coding, state `Source: <user-explicit or canonical link>` and, for new or changed
+Before coding, apply [performance by design](#performance-by-design) to runtime changes.
+State `Source: <user-explicit or canonical link>` and, for new or changed
 user-facing behavior, briefly define:
 
 - **Surface** — the existing interface;
@@ -317,6 +319,31 @@ production consumer. Do not retain a duplicate projection "for the future."
 When independently choosing the next work, prioritize a user-visible vertical slice.
 Choose an infrastructure/evidence-only task first only when it directly blocks that
 slice.
+
+### Performance by design
+
+Apply this to every new or changed runtime path, even for an ordinary feature.
+Before choosing an implementation, trace one triggering action through its callers,
+subscribers, rendering, I/O, and background work as applicable. Use known data sizes,
+frequency, concurrency, and existing performance constraints. Check what multiplies
+per item, event, or user and what stays alive between actions.
+
+- Keep local changes proportional to the affected data and required output. Reuse
+  existing indexes and change signals. Skip redundant work when inputs are unchanged.
+  A full pass is reasonable for genuinely global changes or small, bounded inputs.
+- Remove redundant scans, copies, renders, requests, and writes at their source before
+  adding caches, workers, or delays. Check for per-item queries and nested full scans.
+- Avoid idle work. Prefer existing change signals and deadlines to polling. Bound
+  queued work and release resources when their owner stops using them.
+- Preserve correctness, including dependent updates, access checks, durability, and
+  interaction behavior. Prefer the simplest design that meets these constraints.
+
+Before completion, trace the actual diff for idle or unchanged input, one change, and
+a burst where relevant. Fix avoidable work introduced or amplified by the change within
+scope. Use the [applicable examples](references/review-profiles.md#performance-and-resource-use).
+This reasoning needs no separate report or routine benchmark. Follow the
+[measurement rules](references/research-artifacts.md#necessary-and-sufficient-measurements)
+for concrete risks and performance claims.
 
 ### Code comments
 

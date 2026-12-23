@@ -126,6 +126,14 @@ estimates. Measure only when the result can change a decision, acceptance, or ma
 risk assessment. Preserve the claim, sufficient method, observed result, and limits;
 do not build a benchmark merely to make documentation look rigorous.
 
+For a lasting performance constraint or material design decision, use the existing
+owner. Describe the trigger, relevant scale, work to avoid, and behavior that must
+remain correct. For example, an edit may update only the affected groups while a
+change to the grouping rule can require rebuilding all groups. Preserve the reason
+for that distinction so later changes can respect it. Link supporting measurements
+with their scope when available. A sample workload alone sets no target and routine
+implementation choices need no separate record.
+
 ## Evidence vocabulary
 
 | Purpose | Term | What it establishes | Owner |
